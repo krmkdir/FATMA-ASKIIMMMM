@@ -337,14 +337,22 @@
       statusMessage.classList.add('fade-pop');
     }
 
-    // Telefonuna tek seferlik bildirim gönder (sade POST, Safari uyumlu)
+    // Telefonuna tek seferlik bildirim gönder (sendBeacon + keepalive fetch)
     function sendYesNotification() {
       if (notificationSent) return;
       notificationSent = true;
 
-      fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+      const url = `https://ntfy.sh/${NTFY_TOPIC}`;
+      const msg = "Fatma EVET'e bastı!";
+
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, msg);
+      }
+
+      fetch(url, {
         method: 'POST',
-        body: "Fatma EVET'e bastı!"
+        body: msg,
+        keepalive: true
       }).catch(() => {});
     }
 
