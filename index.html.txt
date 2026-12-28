@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerem'den Fatma'ya 💌</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #fff1f2 0%, #fce7f3 45%, #fff7ed 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    /* Glassmorphism kart stili */
+    .glass-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        0 20px 50px rgba(244, 63, 94, 0.14),
+        0 8px 20px rgba(244, 114, 182, 0.1);
+    }
+
+    /* Sabit boyutlu fotoğraf çerçevesi (asla tam ekran olmaz) */
+    .photo-frame {
+      width: 220px;
+      height: 220px;
+      border-radius: 24px;
+      overflow: hidden;
+      margin: 0 auto 16px;
+      position: relative;
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 0 0 4px rgba(244, 114, 182, 0.28),
+        0 12px 30px rgba(244, 63, 94, 0.22);
+      flex-shrink: 0;
+      background: #ffe4e6;
+    }
+
+    /* Arka planda süzülen kalpler */
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(0.8) rotate(0deg);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.7;
+      }
+      85% {
+        opacity: 0.5;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.2) rotate(25deg);
+        opacity: 0;
+      }
+    }
+
+    /* Mesaj değişim animasyonu */
+    .fade-pop {
+      animation: fadePop 0.35s ease;
+    }
+
+    @keyframes fadePop {
+      0% {
+        opacity: 0.4;
+        transform: scale(0.95);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Konfeti animasyonu */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+
+    /* Evet butonu yumuşak büyüme */
+    #yes-btn {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    #no-btn {
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    /* Hayır'a basıldığında Evet butonunu gösteren zıplayan ok */
+    @keyframes arrowBounce {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .yes-arrow {
+      animation: arrowBounce 0.7s ease-in-out infinite;
+      filter: drop-shadow(0 4px 8px rgba(244, 63, 94, 0.35));
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* 8. Hayır tıklamasında tüm ekranı kaplayan 20 adet Evet butonu */
+    #yes-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 12px;
+      background: linear-gradient(135deg, rgba(255, 241, 242, 0.96), rgba(252, 231, 243, 0.96));
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    #yes-overlay.hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 640px) {
+      #yes-overlay {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        padding: 10px;
+      }
+    }
+
+    .yes-flood-btn {
+      width: 100%;
+      height: 100%;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #f43f5e, #ec4899, #fb7185);
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      box-shadow: 0 8px 20px rgba(244, 63, 94, 0.28);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .yes-flood-btn:hover {
+      filter: brightness(1.08);
+      transform: scale(1.02);
+    }
+
+    .yes-flood-btn:active {
+      transform: scale(0.95);
+    }
+  </style>
+</head>
+<body>
+  <!-- Arka planda süzülen kalpler -->
+  <div class="hearts-bg" id="hearts-bg"></div>
+
+  <!-- Konfeti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- 8. Hayır tıklamasında açılan 20 adet "Evet" butonu katmanı -->
+  <div id="yes-overlay" class="hidden" aria-label="Evet Seçenekleri"></div>
+
+  <!-- Ana Kart -->
+  <main class="relative z-10 w-full max-w-md">
+    <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
+
+      <!-- Üst Rozet -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100/90 border border-rose-200/80 text-rose-700 text-xs sm:text-sm font-semibold mb-5 shadow-sm">
+        <span>Kerem'den Fatma'ya</span>
+        <span aria-hidden="true">💌</span>
+      </div>
+
+      <!-- TEKLİF EKRANI -->
+      <section id="proposal-view">
+        <!-- Sabit 220x220 Fotoğraf Çerçevesi -->
+        <div class="photo-frame">
+          <img
+            id="couple-photo"
+            src="https://files.catbox.moe/706fe3.jpeg"
+            alt="Kerem ve Fatma"
+            style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"
+            onerror="this.onerror=null; this.src='https://placehold.co/220x220/ffe4e6/e11d48?text=Kerem+%26+Fatma';"
+          />
+        </div>
+
+        <!-- Başlık -->
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-rose-900 tracking-tight mb-2">
+          Benimle çıkar mısın Fatma?
+        </h1>
+
+        <!-- Alt Mesaj -->
+        <p id="status-message" class="text-sm sm:text-base font-medium text-rose-600 min-h-[48px] flex items-center justify-center mb-6 px-2">
+          Kalbim hep seninle atıyor...
+        </p>
+
+        <!-- Butonlar -->
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-3">
+          <div class="relative inline-flex flex-col items-center">
+            <div
+              id="yes-arrow"
+              class="hidden absolute -top-9 left-1/2 -translate-x-1/2 flex flex-wrap items-center justify-center gap-0.5 max-w-[160px] sm:max-w-[200px] leading-none pointer-events-none"
+              aria-hidden="true"
+            ></div>
+            <button
+              id="yes-btn"
+              type="button"
+              class="px-7 py-3 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 text-white font-bold text-base shadow-lg shadow-rose-300/60 hover:brightness-105 active:scale-95 cursor-pointer"
+            >
+              Evet 💖
+            </button>
+          </div>
+
+          <button
+            id="no-btn"
+            type="button"
+            class="px-7 py-3 rounded-2xl bg-white/90 border border-rose-200 text-rose-700 font-semibold text-base shadow-sm hover:bg-rose-50 active:scale-95 cursor-pointer"
+          >
+            Hayır
+          </button>
+        </div>
+      </section>
+
+      <!-- KUTLAMA EKRANI -->
+      <section id="celebration-view" class="hidden">
+        <!-- Sabit 220x220 Başlangıç Fotoğrafı -->
+        <div class="photo-frame">
+          <img
+            src="https://files.catbox.moe/706fe3.jpeg"
+            alt="Kerem ve Fatma"
+            style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"
+            onerror="this.onerror=null; this.src='https://placehold.co/220x220/ffe4e6/e11d48?text=Kerem+%26+Fatma';"
+          />
+        </div>
+
+        <h2 class="text-xl sm:text-2xl font-extrabold text-rose-900 leading-snug mb-3 fade-pop">
+          adam ol boyle askim ya evet ya evet seni seviyorum 💋
+        </h2>
+
+        <p class="text-base sm:text-lg font-semibold text-rose-600 mb-5">
+          simdi git cocugumuzu besle
+        </p>
+
+        <div class="inline-block px-5 py-2 rounded-full bg-rose-100/90 border border-rose-200 text-rose-700 text-sm font-semibold">
+          Seni çok seviyorum — Kerem
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    // Fotoğraf linkleri (Catbox)
+    const INITIAL_PHOTO = 'https://files.catbox.moe/706fe3.jpeg';
+    const NO_PHOTO_1 = 'https://files.catbox.moe/8tzv5s.png';
+    const NO_PHOTO_2 = 'https://files.catbox.moe/c6b681.png';
+    const NO_PHOTO_3 = 'https://files.catbox.moe/vdzdp0.png';
+    const NO_PHOTO_4 = 'https://files.catbox.moe/x83s53.jpeg';
+
+    // Tüm fotoğrafları önceden yükle (sıfır gecikme için)
+    [INITIAL_PHOTO, NO_PHOTO_1, NO_PHOTO_2, NO_PHOTO_3, NO_PHOTO_4].forEach((url) => {
+      const img = new Image();
+      img.src = url;
+    });
+
+    // DOM Elemanları
+    const proposalView = document.getElementById('proposal-view');
+    const celebrationView = document.getElementById('celebration-view');
+    const couplePhoto = document.getElementById('couple-photo');
+    const statusMessage = document.getElementById('status-message');
+    const yesBtn = document.getElementById('yes-btn');
+    const yesArrow = document.getElementById('yes-arrow');
+    const noBtn = document.getElementById('no-btn');
+    const yesOverlay = document.getElementById('yes-overlay');
+    const heartsBg = document.getElementById('hearts-bg');
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const ctx = confettiCanvas.getContext('2d');
+
+    let totalNoClicks = 0;
+
+    // Mesajı güncelle (küçük pop animasyonuyla)
+    function setMessage(text) {
+      statusMessage.textContent = text;
+      statusMessage.classList.remove('fade-pop');
+      void statusMessage.offsetWidth;
+      statusMessage.classList.add('fade-pop');
+    }
+
+    // Kutlama ekranını aç
+    function triggerCelebration() {
+      yesOverlay.classList.add('hidden');
+      proposalView.classList.add('hidden');
+      celebrationView.classList.remove('hidden');
+      startConfetti();
+    }
+
+    // 20 tane tam ekran "Evet" butonunu oluştur ve göster
+    function showTwentyYesButtons() {
+      yesOverlay.innerHTML = '';
+      for (let i = 0; i < 20; i++) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'yes-flood-btn';
+        btn.textContent = 'Evet 💖';
+        btn.addEventListener('click', triggerCelebration);
+        yesOverlay.appendChild(btn);
+      }
+      yesOverlay.classList.remove('hidden');
+    }
+
+    // "Hayır" butonu tıklama döngüsü
+    noBtn.addEventListener('click', () => {
+      totalNoClicks++;
+
+      // Her "Hayır" tıklamasında "Evet" butonunun üzerine bir tane daha zıplayan ok ekle
+      yesArrow.classList.remove('hidden');
+      const newArrow = document.createElement('span');
+      newArrow.className = 'yes-arrow text-xl sm:text-2xl leading-none';
+      newArrow.style.animationDelay = `${((totalNoClicks - 1) % 5) * 0.12}s`;
+      newArrow.textContent = '👇';
+      yesArrow.appendChild(newArrow);
+
+      // 8. tıklamada ekranı kaplayan 20 adet "Evet" butonu çıkar
+      if (totalNoClicks >= 8) {
+        showTwentyYesButtons();
+        return;
+      }
+
+      const cycleIndex = (totalNoClicks - 1) % 4;
+      const yesScale = 1 + Math.min(totalNoClicks, 7) * 0.1;
+      const noScale = Math.max(0.75, 1 - totalNoClicks * 0.035);
+      const shiftX = (totalNoClicks % 2 === 0 ? -1 : 1) * Math.min(totalNoClicks * 3, 14);
+
+      if (cycleIndex === 0) {
+        noBtn.textContent = 'Hayır';
+        setMessage('Malmısın fatma ne hayir diyon');
+        setPhoto(NO_PHOTO_1);
+      } else if (cycleIndex === 1) {
+        noBtn.textContent = 'Hayır';
+        setMessage('evete bassana askim');
+        setPhoto(NO_PHOTO_2);
+      } else if (cycleIndex === 2) {
+        noBtn.textContent = 'Hayır';
+        setMessage('askim doverim seni');
+        setPhoto(NO_PHOTO_3);
+      } else {
+        noBtn.textContent = 'hayir(opsiyonel)';
+        setMessage('tekrar deniyoruz askim BENIMLE CIKAR MISIN LITFEN.');
+        setPhoto(NO_PHOTO_4);
+      }
+
+      yesBtn.style.transform = `scale(${yesScale.toFixed(2)})`;
+      noBtn.style.transform = `translateX(${shiftX}px) scale(${noScale.toFixed(2)})`;
+    });
+
+    // Arka planda süzülen kalpleri oluştur
+    function createFloatingHearts() {
+      const emojis = ['❤️', '💖', '💕', '💗', '💓'];
+      for (let i = 0; i < 18; i++) {
+        const heart = document.createElement('span');
+        heart.className = 'floating-heart';
+        heart.textContent = emojis[i % emojis.length];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.fontSize = 14 + Math.random() * 20 + 'px';
+        heart.style.animationDuration = 7 + Math.random() * 8 + 's';
+        heart.style.animationDelay = Math.random() * 6 + 's';
+        heartsBg.appendChild(heart);
+      }
+    }
+
+    // Konfeti canvas boyutunu ekrana uydur
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+
+    // "Evet" butonu: kutlama ekranı + konfeti
+    yesBtn.addEventListener('click', triggerCelebration);
+
+    // Konfeti motoru
+    let confettiPieces = [];
+    let confettiRunning = false;
+
+    // Fotoğrafı geçişsiz, anında güncelle
+    function setPhoto(url) {
+      couplePhoto.src = url;
+    }
+
+    function startConfetti() {
+      resizeCanvas();
+      const colors = ['#f43f5e', '#ec4899', '#fb7185', '#f9a8d4', '#fde68a', '#ffffff'];
+      confettiPieces = [];
+
+      for (let i = 0; i < 140; i++) {
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: Math.random() * -confettiCanvas.height,
+          w: 6 + Math.random() * 6,
+          h: 8 + Math.random() * 8,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: 2.5 + Math.random() * 3.5,
+          speedX: (Math.random() - 0.5) * 2.5,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.14
+        });
+      }
+
+      if (!confettiRunning) {
+        confettiRunning = true;
+        animateConfetti();
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+      for (let i = 0; i < confettiPieces.length; i++) {
+        const p = confettiPieces[i];
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.angle += p.spin;
+
+        if (p.y > confettiCanvas.height + 20) {
+          p.y = -20;
+          p.x = Math.random() * confettiCanvas.width;
+        }
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateConfetti);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+
+    window.onload = function () {
+      resizeCanvas();
+      createFloatingHearts();
+    };
+  </script>
+</body>
+</html>
