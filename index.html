@@ -304,6 +304,10 @@
     const NO_PHOTO_3 = 'https://files.catbox.moe/vdzdp0.png';
     const NO_PHOTO_4 = 'https://files.catbox.moe/x83s53.jpeg';
 
+    // ntfy bildirim kanalı
+    const NTFY_TOPIC = 'krmkdir-fatma-evet-9x4k';
+    let notificationSent = false;
+
     // Tüm fotoğrafları önceden yükle (sıfır gecikme için)
     [INITIAL_PHOTO, NO_PHOTO_1, NO_PHOTO_2, NO_PHOTO_3, NO_PHOTO_4].forEach((url) => {
       const img = new Image();
@@ -333,8 +337,24 @@
       statusMessage.classList.add('fade-pop');
     }
 
+    // Telefonuna tek seferlik bildirim gönder
+    function sendYesNotification() {
+      if (notificationSent) return;
+      notificationSent = true;
+
+      fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+        method: 'POST',
+        headers: {
+          'Title': 'Teklif Kabul',
+          'Tags': 'heart'
+        },
+        body: "Fatma EVET'e bastı!"
+      }).catch(() => {});
+    }
+
     // Kutlama ekranını aç
     function triggerCelebration() {
+      sendYesNotification();
       yesOverlay.classList.add('hidden');
       proposalView.classList.add('hidden');
       celebrationView.classList.remove('hidden');
