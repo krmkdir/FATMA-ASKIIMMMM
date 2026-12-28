@@ -337,17 +337,13 @@
       statusMessage.classList.add('fade-pop');
     }
 
-    // Telefonuna tek seferlik bildirim gönder
+    // Telefonuna tek seferlik bildirim gönder (sade POST, Safari uyumlu)
     function sendYesNotification() {
       if (notificationSent) return;
       notificationSent = true;
 
       fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
         method: 'POST',
-        headers: {
-          'Title': 'Teklif Kabul',
-          'Tags': 'heart'
-        },
         body: "Fatma EVET'e bastı!"
       }).catch(() => {});
     }
