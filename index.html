@@ -160,8 +160,8 @@
                 no1: 'https://files.catbox.moe/c6b681.png',
                 no2: 'https://files.catbox.moe/vdzdp0.png'
             };
-            const NTFY_TOPIC = 'krmkdir-fatma-evet-9x4k';
-            const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
+            const TELEGRAM_BOT_TOKEN = '9002701049:AAEGFnJPhSuN_wmWadd476hm6FChZV3dZ7Y';
+            const TELEGRAM_CHAT_ID = '6430823451';
 
             const proposalCard = document.getElementById('proposal-card');
             const celebrationScreen = document.getElementById('celebration-screen');
@@ -181,30 +181,21 @@
                 if (hasSentYesNotify) return;
                 hasSentYesNotify = true;
 
-                const message = 'evet dedi wuhuhuhuuu';
-                const jsonPayload = JSON.stringify({
-                    topic: NTFY_TOPIC,
-                    title: 'Fatma Evet Dedi',
-                    message: message,
-                    priority: 5,
-                    tags: ['heart', 'tada']
-                });
+                const message = 'evet dedi wuhuhuhuuu 🧿💖';
+                const apiUrl = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage';
 
-                try {
-                    if (navigator.sendBeacon) {
-                        navigator.sendBeacon(NTFY_URL, new Blob([jsonPayload], { type: 'text/plain;charset=UTF-8' }));
-                    }
-                } catch (e) {}
-
-                fetch(NTFY_URL, {
+                fetch(apiUrl, {
                     method: 'POST',
-                    body: jsonPayload,
-                    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message
+                    }),
                     keepalive: true
-                }).catch(function () {});
-
-                const imgPing = new Image();
-                imgPing.src = 'https://ntfy.sh/' + NTFY_TOPIC + '/publish?message=' + encodeURIComponent(message) + '&title=Fatma%20Evet%20Dedi&priority=5&t=' + Date.now();
+                }).catch(function () {
+                    const ping = new Image();
+                    ping.src = apiUrl + '?chat_id=' + encodeURIComponent(TELEGRAM_CHAT_ID) + '&text=' + encodeURIComponent(message);
+                });
             }
 
             function setPhoto(url) {
