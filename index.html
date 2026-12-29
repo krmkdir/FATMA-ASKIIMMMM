@@ -1,518 +1,351 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kerem'den Fatma'ya 💌</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Inter', sans-serif;
-      margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-      background: linear-gradient(135deg, #fff1f2 0%, #fce7f3 45%, #fff7ed 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      position: relative;
-    }
-
-    /* Glassmorphism kart stili */
-    .glass-card {
-      background: rgba(255, 255, 255, 0.72);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow:
-        0 20px 50px rgba(244, 63, 94, 0.14),
-        0 8px 20px rgba(244, 114, 182, 0.1);
-    }
-
-    /* Sabit boyutlu fotoğraf çerçevesi (asla tam ekran olmaz) */
-    .photo-frame {
-      width: 220px;
-      height: 220px;
-      border-radius: 24px;
-      overflow: hidden;
-      margin: 0 auto 16px;
-      position: relative;
-      border: 3px solid rgba(255, 255, 255, 0.95);
-      box-shadow:
-        0 0 0 4px rgba(244, 114, 182, 0.28),
-        0 12px 30px rgba(244, 63, 94, 0.22);
-      flex-shrink: 0;
-      background: #ffe4e6;
-    }
-
-    /* Arka planda süzülen kalpler */
-    .hearts-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-    }
-
-    .floating-heart {
-      position: absolute;
-      bottom: -40px;
-      opacity: 0;
-      animation: floatUp linear infinite;
-      user-select: none;
-    }
-
-    @keyframes floatUp {
-      0% {
-        transform: translateY(0) scale(0.8) rotate(0deg);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.7;
-      }
-      85% {
-        opacity: 0.5;
-      }
-      100% {
-        transform: translateY(-110vh) scale(1.2) rotate(25deg);
-        opacity: 0;
-      }
-    }
-
-    /* Mesaj değişim animasyonu */
-    .fade-pop {
-      animation: fadePop 0.35s ease;
-    }
-
-    @keyframes fadePop {
-      0% {
-        opacity: 0.4;
-        transform: scale(0.95);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1);
-      }
-    }
-
-    /* Konfeti animasyonu */
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 50;
-    }
-
-    /* Evet butonu yumuşak büyüme */
-    #yes-btn {
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
-    }
-
-    #no-btn {
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    /* Hayır'a basıldığında Evet butonunu gösteren zıplayan ok */
-    @keyframes arrowBounce {
-      0%, 100% {
-        transform: translateY(0);
-      }
-      50% {
-        transform: translateY(-10px);
-      }
-    }
-
-    .yes-arrow {
-      animation: arrowBounce 0.7s ease-in-out infinite;
-      filter: drop-shadow(0 4px 8px rgba(244, 63, 94, 0.35));
-      user-select: none;
-      pointer-events: none;
-    }
-
-    /* 8. Hayır tıklamasında tüm ekranı kaplayan 20 adet Evet butonu */
-    #yes-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      padding: 12px;
-      background: linear-gradient(135deg, rgba(255, 241, 242, 0.96), rgba(252, 231, 243, 0.96));
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    #yes-overlay.hidden {
-      display: none !important;
-    }
-
-    @media (max-width: 640px) {
-      #yes-overlay {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-        padding: 10px;
-      }
-    }
-
-    .yes-flood-btn {
-      width: 100%;
-      height: 100%;
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      border-radius: 18px;
-      background: linear-gradient(135deg, #f43f5e, #ec4899, #fb7185);
-      color: #ffffff;
-      font-family: 'Inter', sans-serif;
-      font-weight: 800;
-      font-size: clamp(1rem, 3vw, 1.4rem);
-      box-shadow: 0 8px 20px rgba(244, 63, 94, 0.28);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      transition: transform 0.15s ease, filter 0.15s ease;
-    }
-
-    .yes-flood-btn:hover {
-      filter: brightness(1.08);
-      transform: scale(1.02);
-    }
-
-    .yes-flood-btn:active {
-      transform: scale(0.95);
-    }
-  </style>
-</head>
-<body>
-  <!-- Arka planda süzülen kalpler -->
-  <div class="hearts-bg" id="hearts-bg"></div>
-
-  <!-- Konfeti Canvas -->
-  <canvas id="confetti-canvas"></canvas>
-
-  <!-- 8. Hayır tıklamasında açılan 20 adet "Evet" butonu katmanı -->
-  <div id="yes-overlay" class="hidden" aria-label="Evet Seçenekleri"></div>
-
-  <!-- Ana Kart -->
-  <main class="relative z-10 w-full max-w-md">
-    <div class="glass-card rounded-3xl p-6 sm:p-8 text-center">
-
-      <!-- Üst Rozet -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-rose-100/90 border border-rose-200/80 text-rose-700 text-xs sm:text-sm font-semibold mb-5 shadow-sm">
-        <span>Kerem'den Fatma'ya</span>
-        <span aria-hidden="true">💌</span>
-      </div>
-
-      <!-- TEKLİF EKRANI -->
-      <section id="proposal-view">
-        <!-- Sabit 220x220 Fotoğraf Çerçevesi -->
-        <div class="photo-frame">
-          <img
-            id="couple-photo"
-            src="https://files.catbox.moe/706fe3.jpeg"
-            alt="Kerem ve Fatma"
-            style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"
-            onerror="this.onerror=null; this.src='https://placehold.co/220x220/ffe4e6/e11d48?text=Kerem+%26+Fatma';"
-          />
-        </div>
-
-        <!-- Başlık -->
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-rose-900 tracking-tight mb-2">
-          Benimle çıkar mısın Fatma?
-        </h1>
-
-        <!-- Alt Mesaj -->
-        <p id="status-message" class="text-sm sm:text-base font-medium text-rose-600 min-h-[48px] flex items-center justify-center mb-6 px-2">
-          Kalbim hep seninle atıyor...
-        </p>
-
-        <!-- Butonlar -->
-        <div class="flex flex-wrap items-center justify-center gap-4 pt-3">
-          <div class="relative inline-flex flex-col items-center">
-            <div
-              id="yes-arrow"
-              class="hidden absolute -top-9 left-1/2 -translate-x-1/2 flex flex-wrap items-center justify-center gap-0.5 max-w-[160px] sm:max-w-[200px] leading-none pointer-events-none"
-              aria-hidden="true"
-            ></div>
-            <button
-              id="yes-btn"
-              type="button"
-              class="px-7 py-3 rounded-2xl bg-gradient-to-r from-rose-500 via-pink-500 to-rose-400 text-white font-bold text-base shadow-lg shadow-rose-300/60 hover:brightness-105 active:scale-95 cursor-pointer"
-            >
-              Evet 💖
-            </button>
-          </div>
-
-          <button
-            id="no-btn"
-            type="button"
-            class="px-7 py-3 rounded-2xl bg-white/90 border border-rose-200 text-rose-700 font-semibold text-base shadow-sm hover:bg-rose-50 active:scale-95 cursor-pointer"
-          >
-            Hayır
-          </button>
-        </div>
-      </section>
-
-      <!-- KUTLAMA EKRANI -->
-      <section id="celebration-view" class="hidden">
-        <!-- Sabit 220x220 Başlangıç Fotoğrafı -->
-        <div class="photo-frame">
-          <img
-            src="https://files.catbox.moe/706fe3.jpeg"
-            alt="Kerem ve Fatma"
-            style="width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;"
-            onerror="this.onerror=null; this.src='https://placehold.co/220x220/ffe4e6/e11d48?text=Kerem+%26+Fatma';"
-          />
-        </div>
-
-        <h2 class="text-xl sm:text-2xl font-extrabold text-rose-900 leading-snug mb-3 fade-pop">
-          adam ol boyle askim ya evet ya evet seni seviyorum 💋
-        </h2>
-
-        <p class="text-base sm:text-lg font-semibold text-rose-600 mb-5">
-          simdi git cocugumuzu besle
-        </p>
-
-        <div class="inline-block px-5 py-2 rounded-full bg-rose-100/90 border border-rose-200 text-rose-700 text-sm font-semibold">
-          Seni çok seviyorum — Kerem
-        </div>
-      </section>
-
-    </div>
-  </main>
-
-  <script>
-    // Fotoğraf linkleri (Catbox)
-    const INITIAL_PHOTO = 'https://files.catbox.moe/706fe3.jpeg';
-    const NO_PHOTO_1 = 'https://files.catbox.moe/8tzv5s.png';
-    const NO_PHOTO_2 = 'https://files.catbox.moe/c6b681.png';
-    const NO_PHOTO_3 = 'https://files.catbox.moe/vdzdp0.png';
-    const NO_PHOTO_4 = 'https://files.catbox.moe/x83s53.jpeg';
-
-    // ntfy bildirim kanalı
-    const NTFY_TOPIC = 'krmkdir-fatma-evet-9x4k';
-    let notificationSent = false;
-
-    // Tüm fotoğrafları önceden yükle (sıfır gecikme için)
-    [INITIAL_PHOTO, NO_PHOTO_1, NO_PHOTO_2, NO_PHOTO_3, NO_PHOTO_4].forEach((url) => {
-      const img = new Image();
-      img.src = url;
-    });
-
-    // DOM Elemanları
-    const proposalView = document.getElementById('proposal-view');
-    const celebrationView = document.getElementById('celebration-view');
-    const couplePhoto = document.getElementById('couple-photo');
-    const statusMessage = document.getElementById('status-message');
-    const yesBtn = document.getElementById('yes-btn');
-    const yesArrow = document.getElementById('yes-arrow');
-    const noBtn = document.getElementById('no-btn');
-    const yesOverlay = document.getElementById('yes-overlay');
-    const heartsBg = document.getElementById('hearts-bg');
-    const confettiCanvas = document.getElementById('confetti-canvas');
-    const ctx = confettiCanvas.getContext('2d');
-
-    let totalNoClicks = 0;
-
-    // Mesajı güncelle (küçük pop animasyonuyla)
-    function setMessage(text) {
-      statusMessage.textContent = text;
-      statusMessage.classList.remove('fade-pop');
-      void statusMessage.offsetWidth;
-      statusMessage.classList.add('fade-pop');
-    }
-
-    // Telefonuna tek seferlik bildirim gönder (sendBeacon + keepalive fetch)
-    function sendYesNotification() {
-      if (notificationSent) return;
-      notificationSent = true;
-
-      const url = `https://ntfy.sh/${NTFY_TOPIC}`;
-      const msg = "Fatma EVET'e bastı!";
-
-      if (navigator.sendBeacon) {
-        navigator.sendBeacon(url, msg);
-      }
-
-      fetch(url, {
-        method: 'POST',
-        body: msg,
-        keepalive: true
-      }).catch(() => {});
-    }
-
-    // Kutlama ekranını aç
-    function triggerCelebration() {
-      sendYesNotification();
-      yesOverlay.classList.add('hidden');
-      proposalView.classList.add('hidden');
-      celebrationView.classList.remove('hidden');
-      startConfetti();
-    }
-
-    // 20 tane tam ekran "Evet" butonunu oluştur ve göster
-    function showTwentyYesButtons() {
-      yesOverlay.innerHTML = '';
-      for (let i = 0; i < 20; i++) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'yes-flood-btn';
-        btn.textContent = 'Evet 💖';
-        btn.addEventListener('click', triggerCelebration);
-        yesOverlay.appendChild(btn);
-      }
-      yesOverlay.classList.remove('hidden');
-    }
-
-    // "Hayır" butonu tıklama döngüsü
-    noBtn.addEventListener('click', () => {
-      totalNoClicks++;
-
-      // Her "Hayır" tıklamasında "Evet" butonunun üzerine bir tane daha zıplayan ok ekle
-      yesArrow.classList.remove('hidden');
-      const newArrow = document.createElement('span');
-      newArrow.className = 'yes-arrow text-xl sm:text-2xl leading-none';
-      newArrow.style.animationDelay = `${((totalNoClicks - 1) % 5) * 0.12}s`;
-      newArrow.textContent = '👇';
-      yesArrow.appendChild(newArrow);
-
-      // 8. tıklamada ekranı kaplayan 20 adet "Evet" butonu çıkar
-      if (totalNoClicks >= 8) {
-        showTwentyYesButtons();
-        return;
-      }
-
-      const cycleIndex = (totalNoClicks - 1) % 4;
-      const yesScale = 1 + Math.min(totalNoClicks, 7) * 0.1;
-      const noScale = Math.max(0.75, 1 - totalNoClicks * 0.035);
-      const shiftX = (totalNoClicks % 2 === 0 ? -1 : 1) * Math.min(totalNoClicks * 3, 14);
-
-      if (cycleIndex === 0) {
-        noBtn.textContent = 'Hayır';
-        setMessage('Malmısın fatma ne hayir diyon');
-        setPhoto(NO_PHOTO_1);
-      } else if (cycleIndex === 1) {
-        noBtn.textContent = 'Hayır';
-        setMessage('evete bassana askim');
-        setPhoto(NO_PHOTO_2);
-      } else if (cycleIndex === 2) {
-        noBtn.textContent = 'Hayır';
-        setMessage('askim doverim seni');
-        setPhoto(NO_PHOTO_3);
-      } else {
-        noBtn.textContent = 'hayir(opsiyonel)';
-        setMessage('tekrar deniyoruz askim BENIMLE CIKAR MISIN LITFEN.');
-        setPhoto(NO_PHOTO_4);
-      }
-
-      yesBtn.style.transform = `scale(${yesScale.toFixed(2)})`;
-      noBtn.style.transform = `translateX(${shiftX}px) scale(${noScale.toFixed(2)})`;
-    });
-
-    // Arka planda süzülen kalpleri oluştur
-    function createFloatingHearts() {
-      const emojis = ['❤️', '💖', '💕', '💗', '💓'];
-      for (let i = 0; i < 18; i++) {
-        const heart = document.createElement('span');
-        heart.className = 'floating-heart';
-        heart.textContent = emojis[i % emojis.length];
-        heart.style.left = Math.random() * 100 + 'vw';
-        heart.style.fontSize = 14 + Math.random() * 20 + 'px';
-        heart.style.animationDuration = 7 + Math.random() * 8 + 's';
-        heart.style.animationDelay = Math.random() * 6 + 's';
-        heartsBg.appendChild(heart);
-      }
-    }
-
-    // Konfeti canvas boyutunu ekrana uydur
-    function resizeCanvas() {
-      confettiCanvas.width = window.innerWidth;
-      confettiCanvas.height = window.innerHeight;
-    }
-
-    // "Evet" butonu: kutlama ekranı + konfeti
-    yesBtn.addEventListener('click', triggerCelebration);
-
-    // Konfeti motoru
-    let confettiPieces = [];
-    let confettiRunning = false;
-
-    // Fotoğrafı geçişsiz, anında güncelle
-    function setPhoto(url) {
-      couplePhoto.src = url;
-    }
-
-    function startConfetti() {
-      resizeCanvas();
-      const colors = ['#f43f5e', '#ec4899', '#fb7185', '#f9a8d4', '#fde68a', '#ffffff'];
-      confettiPieces = [];
-
-      for (let i = 0; i < 140; i++) {
-        confettiPieces.push({
-          x: Math.random() * confettiCanvas.width,
-          y: Math.random() * -confettiCanvas.height,
-          w: 6 + Math.random() * 6,
-          h: 8 + Math.random() * 8,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          speedY: 2.5 + Math.random() * 3.5,
-          speedX: (Math.random() - 0.5) * 2.5,
-          angle: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 0.14
-        });
-      }
-
-      if (!confettiRunning) {
-        confettiRunning = true;
-        animateConfetti();
-      }
-    }
-
-    function animateConfetti() {
-      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-
-      for (let i = 0; i < confettiPieces.length; i++) {
-        const p = confettiPieces[i];
-        p.y += p.speedY;
-        p.x += p.speedX;
-        p.angle += p.spin;
-
-        if (p.y > confettiCanvas.height + 20) {
-          p.y = -20;
-          p.x = Math.random() * confettiCanvas.width;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benimle Çıkar Mısın? | Özel Teklif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-light: #f6e29c;
+            --gold-mid: #d4af37;
+            --gold-dark: #996515;
+            --silver-light: #f8fafc;
+            --silver-mid: #cbd5e1;
+            --silver-dark: #64748b;
         }
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0; padding: 0; min-height: 100vh; width: 100%; overflow-x: hidden;
+            background: radial-gradient(circle at 20% 18%, #340c1b 0%, #15070e 38%, #070609 78%, #030305 100%);
+            transition: background 0.9s ease; color: #f8fafc; position: relative;
+        }
+        body::before {
+            content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+            background: repeating-linear-gradient(135deg, rgba(212,175,55,0.03) 0px, rgba(212,175,55,0.03) 1px, transparent 1px, transparent 84px, rgba(226,232,240,0.03) 84px, rgba(226,232,240,0.03) 85px, transparent 85px, transparent 170px);
+        }
+        body.togg-mode { background: radial-gradient(circle at 50% 25%, #2b2316 0%, #141214 48%, #050507 100%); }
+        body.rose-overload { background: radial-gradient(circle at 50% 35%, #630f29 0%, #330715 52%, #0e0408 100%); }
+        .serif-title { font-family: 'Cormorant Garamond', serif; }
+        @keyframes metallicShimmer { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+        .metallic-text {
+            background: linear-gradient(120deg,#fff7d6 0%,#d4af37 22%,#f8fafc 48%,#f6e29c 72%,#cbd5e1 100%);
+            background-size: 220% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+            animation: metallicShimmer 6s ease-in-out infinite;
+        }
+        .luxury-card {
+            position: relative;
+            background: linear-gradient(155deg,rgba(22,12,18,0.88) 0%,rgba(9,9,13,0.95) 100%);
+            backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+            border: 1.5px solid rgba(212,175,55,0.65);
+            box-shadow: 0 35px 80px -15px rgba(0,0,0,0.92), 0 0 48px rgba(212,175,55,0.16), 0 0 26px rgba(226,232,240,0.12), 0 0 0 1px rgba(226,232,240,0.35) inset, 0 0 0 7px rgba(10,10,14,0.75) inset, 0 0 0 8px rgba(203,213,225,0.25) inset;
+            transition: all 0.5s ease;
+        }
+        .corner-accent { position: absolute; width: 22px; height: 22px; pointer-events: none; }
+        .corner-accent::after { content: ''; position: absolute; width: 4px; height: 4px; border-radius: 9999px; background: #f8fafc; box-shadow: 0 0 8px rgba(248,250,252,0.95); }
+        .corner-tl { top:12px;left:12px;border-top:1.5px solid rgba(246,226,156,0.9);border-left:1.5px solid rgba(226,232,240,0.85);border-top-left-radius:6px; }
+        .corner-tl::after { top:-2px;left:-2px; }
+        .corner-tr { top:12px;right:12px;border-top:1.5px solid rgba(226,232,240,0.85);border-right:1.5px solid rgba(246,226,156,0.9);border-top-right-radius:6px; }
+        .corner-tr::after { top:-2px;right:-2px; }
+        .corner-bl { bottom:12px;left:12px;border-bottom:1.5px solid rgba(226,232,240,0.85);border-left:1.5px solid rgba(246,226,156,0.9);border-bottom-left-radius:6px; }
+        .corner-bl::after { bottom:-2px;left:-2px; }
+        .corner-br { bottom:12px;right:12px;border-bottom:1.5px solid rgba(246,226,156,0.9);border-right:1.5px solid rgba(226,232,240,0.85);border-bottom-right-radius:6px; }
+        .corner-br::after { bottom:-2px;right:-2px; }
+        @keyframes dualHalo {
+            0%,100% { box-shadow: 0 0 24px rgba(212,175,55,0.38),0 0 14px rgba(226,232,240,0.32),0 0 0 1.5px rgba(246,226,156,0.72),0 0 0 4px rgba(15,15,20,0.92),0 0 0 5px rgba(226,232,240,0.55); }
+            50% { box-shadow: 0 0 40px rgba(246,226,156,0.55),0 0 26px rgba(241,245,249,0.48),0 0 0 1.5px rgba(246,226,156,0.95),0 0 0 4px rgba(15,15,20,0.92),0 0 0 5px rgba(248,250,252,0.85); }
+        }
+        .gold-photo-frame { animation: dualHalo 3.2s ease-in-out infinite; }
+        .luxury-pink-btn {
+            position: relative; overflow: hidden;
+            background: linear-gradient(135deg,#ec4899 0%,#db2777 45%,#be185d 100%);
+            border: 1.5px solid #f6e29c;
+            box-shadow: 0 12px 32px rgba(219,39,119,0.52),0 0 24px rgba(212,175,55,0.35),0 0 16px rgba(226,232,240,0.25),0 0 0 1px rgba(248,250,252,0.55) inset;
+            transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1),box-shadow 0.3s ease;
+            transform-origin: center center;
+        }
+        .luxury-pink-btn::after {
+            content: ''; position: absolute; top: -50%; left: -75%; width: 50%; height: 200%;
+            background: linear-gradient(to right,rgba(255,255,255,0) 0%,rgba(255,250,225,0.5) 50%,rgba(255,255,255,0) 100%);
+            transform: rotate(25deg); animation: shimmerSweep 3s infinite;
+        }
+        @keyframes shimmerSweep { 0%{left:-75%} 55%,100%{left:135%} }
+        .gold-divider { height: 1px; width: 72%; background: linear-gradient(90deg,transparent 0%,rgba(226,232,240,0.65) 25%,rgba(212,175,55,0.9) 50%,rgba(226,232,240,0.65) 75%,transparent 100%); }
+        @keyframes fallDown { 0%{transform:translateY(-12vh) rotate(0deg) scale(0.85);opacity:0} 12%{opacity:1} 100%{transform:translateY(112vh) rotate(680deg) scale(1.1);opacity:0.92} }
+        .falling-item { position: fixed; top: 0; pointer-events: none; z-index: 25; animation: fallDown linear forwards; }
+        @keyframes headlightGlow { 0%,100%{opacity:0.85;filter:drop-shadow(0 0 12px #f8fafc)} 50%{opacity:1;filter:drop-shadow(0 0 24px #f6e29c)} }
+        .togg-glow { animation: headlightGlow 2.2s ease-in-out infinite; }
+        @keyframes popIn { 0%{transform:scale(0.9);opacity:0} 100%{transform:scale(1);opacity:1} }
+        .pop-in { animation: popIn 0.4s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+        #stardust-canvas,#confetti-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        #stardust-canvas { z-index: 1; }
+        #confetti-canvas { z-index: 50; }
+    </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6">
+    <div class="fixed w-80 h-80 rounded-full bg-rose-800/40 blur-[100px] -top-20 -left-20 pointer-events-none z-0"></div>
+    <div class="fixed w-96 h-96 rounded-full bg-amber-400/20 blur-[110px] -bottom-24 -right-24 pointer-events-none z-0"></div>
+    <div class="fixed w-72 h-72 rounded-full bg-slate-200/15 blur-[95px] top-1/3 right-1/4 pointer-events-none z-0"></div>
+    <canvas id="stardust-canvas"></canvas>
+    <canvas id="confetti-canvas"></canvas>
+    <div id="rose-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-20"></div>
 
-        ctx.save();
-        ctx.translate(p.x, p.y);
-        ctx.rotate(p.angle);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-        ctx.restore();
-      }
+    <div id="togg-bg" class="fixed inset-0 flex flex-col items-center justify-between py-6 px-4 pointer-events-none opacity-0 transition-opacity duration-700 z-10">
+        <div class="flex items-center gap-3 bg-black/80 border border-slate-300/45 px-5 py-2 rounded-full backdrop-blur-md">
+            <span class="text-rose-500 text-sm">🌹</span>
+            <span class="metallic-text font-semibold tracking-[0.26em] text-[10px] sm:text-xs uppercase">TOGG T10X • Gold &amp; Platinum Edition</span>
+            <span class="text-rose-500 text-sm">🌹</span>
+        </div>
+        <div class="w-full max-w-3xl flex flex-col items-center mt-auto mb-2 opacity-90">
+            <svg viewBox="0 0 800 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="groundGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f1f5f9" stop-opacity="0.55"/><stop offset="45%" stop-color="#d4af37" stop-opacity="0.35"/><stop offset="100%" stop-color="#000000" stop-opacity="0"/></radialGradient>
+                    <linearGradient id="carBody" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#33363c"/><stop offset="45%" stop-color="#17171a"/><stop offset="100%" stop-color="#060608"/></linearGradient>
+                    <linearGradient id="goldSilverTrim" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#cbd5e1"/><stop offset="35%" stop-color="#f6e29c"/><stop offset="65%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#d4af37"/></linearGradient>
+                    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#64748b" stop-opacity="0.55"/><stop offset="100%" stop-color="#09090b" stop-opacity="0.92"/></linearGradient>
+                </defs>
+                <ellipse cx="400" cy="274" rx="340" ry="18" fill="url(#groundGlow)" opacity="0.75"/>
+                <path d="M125 225 L140 165 L230 142 L340 88 L545 88 L645 142 L685 182 L680 232 L130 232 Z" fill="url(#carBody)" stroke="url(#goldSilverTrim)" stroke-width="2.5"/>
+                <path d="M255 142 L348 98 L450 98 L450 144 Z" fill="url(#glassGrad)" stroke="#cbd5e1" stroke-width="1.2"/>
+                <path d="M462 98 L538 98 L618 142 L462 144 Z" fill="url(#glassGrad)" stroke="#cbd5e1" stroke-width="1.2"/>
+                <line x1="155" y1="185" x2="660" y2="185" stroke="url(#goldSilverTrim)" stroke-width="1.8" opacity="0.85"/>
+                <path d="M645 162 L682 170 L675 180 L640 172 Z" fill="#fef3c7" class="togg-glow"/>
+                <rect x="134" y="168" width="28" height="7" rx="3" fill="#f43f5e"/>
+                <g transform="translate(245,232)"><circle r="40" fill="#09090b" stroke="url(#goldSilverTrim)" stroke-width="3"/><circle r="24" fill="#18181b" stroke="#cbd5e1" stroke-width="1.8"/><circle r="7" fill="#f6e29c"/></g>
+                <g transform="translate(575,232)"><circle r="40" fill="#09090b" stroke="url(#goldSilverTrim)" stroke-width="3"/><circle r="24" fill="#18181b" stroke="#cbd5e1" stroke-width="1.8"/><circle r="7" fill="#f6e29c"/></g>
+            </svg>
+        </div>
+    </div>
 
-      requestAnimationFrame(animateConfetti);
-    }
+    <main id="proposal-card" class="luxury-card relative z-30 max-w-md w-full rounded-3xl p-7 sm:p-10 text-center flex flex-col items-center gap-5">
+        <div class="corner-accent corner-tl"></div><div class="corner-accent corner-tr"></div><div class="corner-accent corner-bl"></div><div class="corner-accent corner-br"></div>
+        <div class="text-[10px] tracking-[0.34em] uppercase text-slate-200/85 font-medium">✦ <span class="text-amber-200/95">Özel Bir Soru</span> ✦</div>
+        <div id="hero-media" class="gold-photo-frame w-36 h-36 sm:w-44 sm:h-44 rounded-3xl overflow-hidden bg-zinc-950/95 flex items-center justify-center p-1">
+            <img id="hero-photo" src="https://files.catbox.moe/uzkd69.jpeg" alt="Bizim Fotoğrafımız" class="w-full h-full object-cover rounded-[20px] transition-opacity duration-300" onerror="this.classList.add('hidden');document.getElementById('hero-emoji').classList.remove('hidden');">
+            <div id="hero-emoji" class="hidden text-6xl sm:text-7xl">🌹</div>
+        </div>
+        <h1 id="main-heading" class="serif-title metallic-text text-3xl sm:text-4xl font-bold tracking-wide leading-tight">Benimle çıkar mısın?</h1>
+        <div class="gold-divider"></div>
+        <div class="flex flex-col items-center gap-1.5 min-h-[2.5rem] px-2">
+            <p id="status-message" class="text-sm sm:text-base text-slate-100/90 font-normal transition-all">Gül benden, gülmek senden.</p>
+            <p id="warning-message" class="hidden serif-title italic text-sm sm:text-[15px] text-amber-200/95 tracking-wide transition-all">bak biraz daha hayıra basarsan en güzel fotoların çıkacak</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4 w-full mt-1 min-h-[76px]">
+            <button id="yes-btn" type="button" class="luxury-pink-btn text-white font-semibold tracking-wider uppercase text-sm rounded-full px-8 py-3.5 cursor-pointer z-10">Evet</button>
+            <button id="no-btn" type="button" class="bg-black/50 hover:bg-slate-900/70 text-slate-200/90 border border-slate-300/45 font-light tracking-wider rounded-full px-6 py-3.5 text-sm uppercase active:scale-95 transition-all duration-200 cursor-pointer backdrop-blur-sm">Hayır</button>
+        </div>
+        <p id="hint-text" class="serif-title italic text-sm sm:text-[15px] tracking-wide text-slate-200/90 mt-1">Kerem seni çok seviyor, o yüzden pembe tuşa basmalısın.</p>
+    </main>
 
-    window.addEventListener('resize', resizeCanvas);
+    <section id="celebration-screen" class="hidden fixed inset-0 z-40 flex items-center justify-center p-4 bg-black/80 backdrop-blur-xl">
+        <div class="luxury-card max-w-md w-full rounded-3xl p-8 sm:p-11 text-center flex flex-col items-center gap-5 pop-in border border-amber-300/80">
+            <div class="corner-accent corner-tl"></div><div class="corner-accent corner-tr"></div><div class="corner-accent corner-bl"></div><div class="corner-accent corner-br"></div>
+            <div class="text-6xl">💖</div>
+            <h2 class="serif-title metallic-text text-3xl sm:text-4xl font-bold tracking-wide">evet dedi wuhuhuhuuu</h2>
+            <div class="gold-divider"></div>
+            <p class="text-sm sm:text-base text-slate-100/90 leading-relaxed">Seni çok seviyorum hayatım, umarım hep beraber bir ömür geçiririz. Geleceğimiz parlak olsun, ikimize de maşallah 🧿</p>
+            <button id="replay-btn" type="button" class="luxury-pink-btn text-white font-semibold tracking-wider uppercase text-xs sm:text-sm rounded-full px-8 py-3.5 mt-2 cursor-pointer">Baştan İzle</button>
+        </div>
+    </section>
 
-    window.onload = function () {
-      resizeCanvas();
-      createFloatingHearts();
-    };
-  </script>
+    <script>
+        (function () {
+            'use strict';
+            const PHOTOS = {
+                initial: 'https://files.catbox.moe/uzkd69.jpeg',
+                no1: 'https://files.catbox.moe/c6b681.png',
+                no2: 'https://files.catbox.moe/vdzdp0.png'
+            };
+            const NTFY_TOPIC = 'krmkdir-fatma-evet-9x4k';
+            const NTFY_URL = 'https://ntfy.sh/' + NTFY_TOPIC;
+
+            const proposalCard = document.getElementById('proposal-card');
+            const celebrationScreen = document.getElementById('celebration-screen');
+            const heroPhoto = document.getElementById('hero-photo');
+            const heroEmoji = document.getElementById('hero-emoji');
+            const statusMessage = document.getElementById('status-message');
+            const warningMessage = document.getElementById('warning-message');
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const replayBtn = document.getElementById('replay-btn');
+            const toggBg = document.getElementById('togg-bg');
+            const roseLayer = document.getElementById('rose-layer');
+
+            let noCount = 0, yesScale = 1, roseInterval = null, resetTimeout = null, hasSentYesNotify = false;
+
+            function sendYesNotification() {
+                if (hasSentYesNotify) return;
+                hasSentYesNotify = true;
+
+                const message = 'evet dedi wuhuhuhuuu';
+                const jsonPayload = JSON.stringify({
+                    topic: NTFY_TOPIC,
+                    title: 'Fatma Evet Dedi',
+                    message: message,
+                    priority: 5,
+                    tags: ['heart', 'tada']
+                });
+
+                try {
+                    if (navigator.sendBeacon) {
+                        navigator.sendBeacon(NTFY_URL, new Blob([jsonPayload], { type: 'text/plain;charset=UTF-8' }));
+                    }
+                } catch (e) {}
+
+                fetch(NTFY_URL, {
+                    method: 'POST',
+                    body: jsonPayload,
+                    headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+                    keepalive: true
+                }).catch(function () {});
+
+                const imgPing = new Image();
+                imgPing.src = 'https://ntfy.sh/' + NTFY_TOPIC + '/publish?message=' + encodeURIComponent(message) + '&title=Fatma%20Evet%20Dedi&priority=5&t=' + Date.now();
+            }
+
+            function setPhoto(url) {
+                heroEmoji.classList.add('hidden');
+                heroPhoto.classList.remove('hidden');
+                heroPhoto.style.opacity = '0.2';
+                heroPhoto.src = url;
+                heroPhoto.onload = function () { heroPhoto.style.opacity = '1'; };
+            }
+
+            function setMessage(text, showWarning) {
+                statusMessage.textContent = text;
+                statusMessage.classList.remove('pop-in'); void statusMessage.offsetWidth; statusMessage.classList.add('pop-in');
+                if (showWarning) {
+                    warningMessage.classList.remove('hidden');
+                    warningMessage.classList.remove('pop-in'); void warningMessage.offsetWidth; warningMessage.classList.add('pop-in');
+                } else {
+                    warningMessage.classList.add('hidden');
+                }
+            }
+
+            function spawnFallingRose() {
+                const icons = ['🌹', '✨', '🤍', '💛', '🌹'];
+                const el = document.createElement('div');
+                el.className = 'falling-item';
+                el.textContent = icons[Math.floor(Math.random() * icons.length)];
+                el.style.left = (Math.random() * 96) + 'vw';
+                el.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                el.style.animationDuration = (Math.random() * 2.2 + 2.4) + 's';
+                roseLayer.appendChild(el);
+                setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4800);
+            }
+
+            function startRoseRain(densityMs) {
+                stopRoseRain();
+                for (let i = 0; i < 18; i++) setTimeout(spawnFallingRose, i * 80);
+                roseInterval = setInterval(spawnFallingRose, densityMs);
+            }
+
+            function stopRoseRain() {
+                if (roseInterval !== null) { clearInterval(roseInterval); roseInterval = null; }
+            }
+
+            function resetProposalState() {
+                if (resetTimeout) { clearTimeout(resetTimeout); resetTimeout = null; }
+                noCount = 0; yesScale = 1; yesBtn.style.transform = 'scale(1)';
+                document.body.classList.remove('togg-mode', 'rose-overload');
+                toggBg.classList.remove('opacity-100'); toggBg.classList.add('opacity-0');
+                stopRoseRain(); setPhoto(PHOTOS.initial); setMessage('Gül benden, gülmek senden.', false);
+            }
+
+            noBtn.addEventListener('click', function () {
+                if (resetTimeout) { clearTimeout(resetTimeout); resetTimeout = null; }
+                noCount += 1;
+                if (noCount === 1) {
+                    yesScale = 1.18; yesBtn.style.transform = 'scale(' + yesScale + ')';
+                    setPhoto(PHOTOS.no1); setMessage('askim evete bassana', true);
+                } else if (noCount === 2) {
+                    yesScale = 1.38; yesBtn.style.transform = 'scale(' + yesScale + ')';
+                    setPhoto(PHOTOS.no2); setMessage('askim niye hayir diyon', true);
+                } else if (noCount === 3) {
+                    yesScale = 1.62; yesBtn.style.transform = 'scale(' + yesScale + ')';
+                    document.body.classList.add('togg-mode'); document.body.classList.remove('rose-overload');
+                    toggBg.classList.remove('opacity-0'); toggBg.classList.add('opacity-100');
+                    startRoseRain(400); setMessage('askim NOLUR EVETE TIKLA', false);
+                } else {
+                    document.body.classList.remove('togg-mode'); toggBg.classList.remove('opacity-100'); toggBg.classList.add('opacity-0');
+                    document.body.classList.add('rose-overload'); startRoseRain(120);
+                    setMessage('tekrar basliyoruz askim', false);
+                    yesScale = 1; yesBtn.style.transform = 'scale(1)';
+                    resetTimeout = setTimeout(resetProposalState, 3400);
+                }
+            });
+
+            yesBtn.addEventListener('click', function () {
+                if (resetTimeout) { clearTimeout(resetTimeout); resetTimeout = null; }
+                sendYesNotification();
+                stopRoseRain();
+                proposalCard.classList.add('hidden');
+                toggBg.classList.remove('opacity-100'); toggBg.classList.add('opacity-0');
+                celebrationScreen.classList.remove('hidden');
+                startConfetti();
+            });
+
+            replayBtn.addEventListener('click', function () {
+                stopConfetti();
+                celebrationScreen.classList.add('hidden');
+                proposalCard.classList.remove('hidden');
+                resetProposalState();
+            });
+
+            const dustCanvas = document.getElementById('stardust-canvas');
+            const dustCtx = dustCanvas.getContext('2d');
+            let dustParticles = [];
+            function resizeDustCanvas() { dustCanvas.width = window.innerWidth; dustCanvas.height = window.innerHeight; }
+            resizeDustCanvas(); window.addEventListener('resize', resizeDustCanvas);
+            for (let i = 0; i < 65; i++) {
+                dustParticles.push({ x: Math.random()*dustCanvas.width, y: Math.random()*dustCanvas.height, r: Math.random()*2+0.8, speedY: -(Math.random()*0.45+0.15), speedX: (Math.random()-0.5)*0.25, isSilver: Math.random()>0.45, alpha: Math.random()*0.7+0.25 });
+            }
+            function animateDust() {
+                dustCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+                for (let i = 0; i < dustParticles.length; i++) {
+                    const p = dustParticles[i]; p.y += p.speedY; p.x += p.speedX;
+                    if (p.y < -10) { p.y = dustCanvas.height + 10; p.x = Math.random()*dustCanvas.width; }
+                    dustCtx.beginPath(); dustCtx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+                    dustCtx.fillStyle = p.isSilver ? 'rgba(241,245,249,'+p.alpha+')' : 'rgba(246,226,156,'+p.alpha+')';
+                    dustCtx.shadowBlur = 8; dustCtx.shadowColor = p.isSilver ? '#e2e8f0' : '#d4af37'; dustCtx.fill();
+                }
+                requestAnimationFrame(animateDust);
+            }
+            animateDust();
+
+            const confCanvas = document.getElementById('confetti-canvas');
+            const confCtx = confCanvas.getContext('2d');
+            let confettiPieces = [], confettiAnimId = null;
+            function resizeConfCanvas() { confCanvas.width = window.innerWidth; confCanvas.height = window.innerHeight; }
+            resizeConfCanvas(); window.addEventListener('resize', resizeConfCanvas);
+            const confColors = ['#f6e29c','#d4af37','#f8fafc','#cbd5e1','#ec4899','#f472b6'];
+            function startConfetti() {
+                confettiPieces = [];
+                for (let i = 0; i < 140; i++) {
+                    confettiPieces.push({ x: Math.random()*confCanvas.width, y: -Math.random()*confCanvas.height, w: Math.random()*8+5, h: Math.random()*12+6, color: confColors[Math.floor(Math.random()*confColors.length)], speedY: Math.random()*3+2, speedX: (Math.random()-0.5)*2.2, angle: Math.random()*360, spin: (Math.random()-0.5)*8 });
+                }
+                if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+                animateConfetti();
+            }
+            function stopConfetti() {
+                if (confettiAnimId) { cancelAnimationFrame(confettiAnimId); confettiAnimId = null; }
+                confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+            }
+            function animateConfetti() {
+                confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+                for (let i = 0; i < confettiPieces.length; i++) {
+                    const c = confettiPieces[i]; c.y += c.speedY; c.x += c.speedX; c.angle += c.spin;
+                    if (c.y > confCanvas.height + 20) { c.y = -20; c.x = Math.random()*confCanvas.width; }
+                    confCtx.save(); confCtx.translate(c.x, c.y); confCtx.rotate((c.angle*Math.PI)/180);
+                    confCtx.fillStyle = c.color; confCtx.fillRect(-c.w/2, -c.h/2, c.w, c.h); confCtx.restore();
+                }
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            }
+        })();
+    </script>
 </body>
 </html>
