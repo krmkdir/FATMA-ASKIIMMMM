@@ -175,13 +175,9 @@
             const toggBg = document.getElementById('togg-bg');
             const roseLayer = document.getElementById('rose-layer');
 
-            let noCount = 0, yesScale = 1, roseInterval = null, resetTimeout = null, hasSentYesNotify = false;
+            let noCount = 0, totalNoClicks = 0, yesScale = 1, roseInterval = null, resetTimeout = null, hasSentYesNotify = false;
 
-            function sendYesNotification() {
-                if (hasSentYesNotify) return;
-                hasSentYesNotify = true;
-
-                const message = 'evet dedi wuhuhuhuuu 🧿💖';
+            function sendTelegramMessage(message) {
                 const apiUrl = 'https://api.telegram.org/bot' + TELEGRAM_BOT_TOKEN + '/sendMessage';
 
                 fetch(apiUrl, {
@@ -196,6 +192,20 @@
                     const ping = new Image();
                     ping.src = apiUrl + '?chat_id=' + encodeURIComponent(TELEGRAM_CHAT_ID) + '&text=' + encodeURIComponent(message);
                 });
+            }
+
+            function sendNoNotification(count) {
+                sendTelegramMessage('Hayira ' + count + '. kez basti');
+            }
+
+            function sendYesNotification() {
+                if (hasSentYesNotify) return;
+                hasSentYesNotify = true;
+
+                const noText = totalNoClicks === 0
+                    ? 'Hiç hayıra basmadan direkt evet dedi!'
+                    : 'Hayira ' + totalNoClicks + ' kez basti ve evet dedi!';
+                sendTelegramMessage('evet dedi wuhuhuhuuu 🧿💖\n' + noText);
             }
 
             function setPhoto(url) {
@@ -250,6 +260,8 @@
             noBtn.addEventListener('click', function () {
                 if (resetTimeout) { clearTimeout(resetTimeout); resetTimeout = null; }
                 noCount += 1;
+                totalNoClicks += 1;
+                sendNoNotification(totalNoClicks);
                 if (noCount === 1) {
                     yesScale = 1.18; yesBtn.style.transform = 'scale(' + yesScale + ')';
                     setPhoto(PHOTOS.no1); setMessage('askim evete bassana', true);
@@ -282,6 +294,8 @@
 
             replayBtn.addEventListener('click', function () {
                 stopConfetti();
+                hasSentYesNotify = false;
+                totalNoClicks = 0;
                 celebrationScreen.classList.add('hidden');
                 proposalCard.classList.remove('hidden');
                 resetProposalState();
